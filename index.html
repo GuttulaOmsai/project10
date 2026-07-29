@@ -1,0 +1,1570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plant iT HMI Learning Portal - Smooth Accordion Edition</title>
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --text-color: #ffffff;
+            --subtext-color: #94a3b8;
+            --card-bg: #1e293b;
+            --card-border: #334155;
+            --border-color: #1e293b;
+            --telugu-bg: #151e2e;
+            --telugu-border: #38bdf8;
+            --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --code-font: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+            
+            /* Status Colors */
+            --green: #10b981;
+            --green-bg: rgba(16, 185, 129, 0.15);
+            --amber: #f59e0b;
+            --amber-bg: rgba(245, 158, 11, 0.15);
+            --red: #ef4444;
+            --red-bg: rgba(239, 68, 68, 0.15);
+            --blue: #3b82f6;
+            --blue-bg: rgba(59, 130, 246, 0.15);
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-family);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px 15px;
+            max-width: 850px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+            color: #f8fafc;
+            text-align:center;
+        }
+
+        /* Smooth Collapsible Category Styles */
+        .category-group {
+            background-color: #0f172a;
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .category-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #38bdf8;
+            padding: 15px 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+            background-color: #131d31;
+            transition: background-color 0.2s ease;
+        }
+
+        .category-title:hover {
+            background-color: #1a2742;
+        }
+
+        .arrow {
+            font-size: 0.8rem;
+            color: #38bdf8;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .category-group.open > .category-title .arrow {
+            transform: rotate(180deg);
+        }
+
+        .category-content-wrapper {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .category-group.open > .category-content-wrapper {
+            grid-template-rows: 1fr;
+        }
+
+        .category-content {
+            overflow: hidden;
+            padding: 0 20px;
+            transition: padding 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .category-group.open > .category-content-wrapper > .category-content {
+            padding: 15px 20px;
+        }
+
+        /* Smooth Collapsible Item Styles */
+        .item-group {
+            background-color: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+
+        .item-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #f1f5f9;
+            padding: 12px 16px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+            transition: background-color 0.2s ease;
+        }
+
+        .item-title:hover {
+            background-color: #24334a;
+        }
+
+        .item-title .arrow {
+            font-size: 0.75rem;
+            color: #94a3b8;
+        }
+
+        .item-group.open > .item-title .arrow {
+            transform: rotate(180deg);
+        }
+
+        .item-content-wrapper {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .item-group.open > .item-content-wrapper {
+            grid-template-rows: 1fr;
+        }
+
+        .item-content {
+            overflow: hidden;
+            background-color: #182234;
+            padding: 0 16px;
+            transition: padding 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .item-group.open > .item-content-wrapper > .item-content {
+            padding: 16px;
+            border-top: 1px solid var(--card-border);
+        }
+
+        .section-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-top: 12px;
+            margin-bottom: 4px;
+            color: #64748b;
+        }
+
+        .section-text {
+            color: var(--subtext-color);
+            margin-top: 0;
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+        }
+
+        .telugu-box {
+            background-color: var(--telugu-bg);
+            border-left: 4px solid var(--telugu-border);
+            border-radius: 0 8px 8px 0;
+            padding: 12px 16px;
+            margin-top: 10px;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+            color: #e2e8f0;
+            line-height: 1.7;
+        }
+
+        .telugu-title {
+            font-weight: 700;
+            color: #38bdf8;
+            margin-bottom: 4px;
+            font-size: 0.9rem;
+        }
+
+        ul {
+            margin-top: 5px;
+            margin-bottom: 15px;
+            padding-left: 20px;
+            color: var(--subtext-color);
+            font-size: 0.95rem;
+        }
+
+        li {
+            margin-bottom: 4px;
+        }
+
+        /* Modern UI Component Styles for Examples */
+        .example-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 10px;
+            margin-bottom: 15px;
+        }
+
+        .example-tag {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #cbd5e1;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .ui-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 16px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+        }
+
+        .ui-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--card-border);
+            padding-bottom: 10px;
+            margin-bottom: 12px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #cbd5e1;
+        }
+
+        .badge {
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-green { background: var(--green-bg); color: var(--green); border: 1px solid var(--green); }
+        .badge-amber { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber); }
+        .badge-red   { background: var(--red-bg); color: var(--red); border: 1px solid var(--red); }
+        .badge-blue  { background: var(--blue-bg); color: var(--blue); border: 1px solid var(--blue); }
+
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+
+        .stat-box {
+            background: #0f172a;
+            border: 1px solid #1e293b;
+            border-radius: 8px;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .stat-label { font-size: 0.75rem; color: #64748b; font-weight: 500; }
+        .stat-value { font-size: 1.1rem; color: #f8fafc; font-weight: 700; font-family: var(--code-font); }
+
+        .table-mini {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+            text-align: left;
+        }
+
+        .table-mini th {
+            color: #64748b;
+            padding: 6px 8px;
+            border-bottom: 1px solid var(--card-border);
+            font-weight: 600;
+        }
+
+        .table-mini td {
+            padding: 8px;
+            border-bottom: 1px solid #0f172a;
+            color: #e2e8f0;
+        }
+
+        .progress-bar {
+            background: #0f172a;
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 6px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--blue);
+        }
+
+        .log-row {
+            font-family: var(--code-font);
+            font-size: 0.8rem;
+            padding: 6px 8px;
+            border-radius: 4px;
+            margin-bottom: 4px;
+            display: flex;
+            gap: 10px;
+        }
+    </style>
+    
+    <body>
+        <h1>HUMAN MACHINE INTERFACE (HMI)</h1>
+    <!-- CATEGORY 1: PRODUCTION -->
+    <div class="category-group open">
+        <div class="category-title" onclick="toggleAccordion(this)">
+            <span> Production</span>
+            <span class="arrow">▼</span>
+        </div>
+        <div class="category-content-wrapper">
+            <div class="category-content">
+
+                <!-- Item: Process Screens -->
+                <div class="item-group">
+                    <div class="item-title" onclick="toggleAccordion(this)">
+                        <span>🖥️ Process Screens</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="item-content-wrapper">
+                        <div class="item-content">
+                            <div class="section-label">What is it?</div>
+                            <div class="section-text">Interactive graphical interface showing active equipment status, live metrics, and pipe routes.</div>
+                            
+                            <div class="telugu-box">
+                                <div class="telugu-title">తెలుగు వివరణ:</div>
+                                ప్లాంట్‌లో ఉన్న మిషన్లు, ట్యాంకులు, పంపులు మరియు వాల్వ్‌ల ప్రత్యక్ష పరిస్థితిని స్క్రీన్‌పై గ్రాఫిక్స్ రూపంలో చూపే ప్రాసెస్ స్క్రీన్ ఇది. ఇక్కడి నుంచే ఆపరేటర్లు మిషన్లను ఆన్/ఆఫ్ చేయవచ్చు.
+                            </div>
+
+                            <div class="section-label">Use</div>
+                            <ul>
+                                <li>Monitor temperatures, pressures, and level switches visually</li>
+                                <li>Operate valves and pumps directly from unit faceplates</li>
+                            </ul>
+
+                            <div class="section-label">Visual Examples</div>
+                            <div class="example-container">
+                                <div>
+                                    <div class="example-tag">Example 1: Normal Operating State (Reactor R-101)</div>
+                                    <div class="ui-card">
+                                        <div class="ui-card-header">
+                                            <span>UNIT: REACTOR R-101</span>
+                                            <span class="badge badge-green">RUNNING</span>
+                                        </div>
+                                        <div class="grid-3">
+                                            <div class="stat-box"><div class="stat-label">Temperature</div><div class="stat-value" style="color: #f59e0b;">45.2 °C</div></div>
+                                            <div class="stat-box"><div class="stat-label">Agitator</div><div class="stat-value" style="color: #10b981;">120 RPM</div></div>
+                                            <div class="stat-box"><div class="stat-label">Outlet Valve</div><div class="stat-value" style="color: #3b82f6;">OPEN</div></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="example-tag">Example 2: Transfer Route State (Storage Tank T-201 to Mixer M-02)</div>
+                                    <div class="ui-card">
+                                        <div class="ui-card-header">
+                                            <span>TRANSFER ROUTE: T-201 ➔ M-02</span>
+                                            <span class="badge badge-blue">TRANSFER ACTIVE</span>
+                                        </div>
+                                        <div class="grid-3">
+                                            <div class="stat-box"><div class="stat-label">Transfer Pump P-201</div><div class="stat-value" style="color: #10b981;">ON (85%)</div></div>
+                                            <div class="stat-box"><div class="stat-label">Flow Rate</div><div class="stat-value" style="color: #3b82f6;">12.5 L/min</div></div>
+                                            <div class="stat-box"><div class="stat-label">Line Valve V-205</div><div class="stat-value" style="color: #10b981;">OPEN</div></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item: Order List -->
+                <div class="item-group">
+                    <div class="item-title" onclick="toggleAccordion(this)">
+                        <span>📋 Order List</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="item-content-wrapper">
+                        <div class="item-content">
+                            <div class="section-label">What is it?</div>
+                            <div class="section-text">A dispatching queue showing planned, active, and finished production orders.</div>
+                            
+                            <div class="telugu-box">
+                                <div class="telugu-title">తెలుగు వివరణ:</div>
+                                తయారీ ఆర్డర్ల జాబితా. ఏ ఆర్డర్ ఇప్పుడు రన్ అవుతోంది, ఏది ఇంకా వెయిటింగ్‌లో ఉంది మరియు ఏది పూర్తయింది అనేది ఇక్కడ స్పష్టంగా కనిపిస్తుంది.
+                            </div>
+
+                            <div class="section-label">Use</div>
+                            <ul>
+                                <li>Start planned orders or adjust execution order</li>
+                                <li>Track completion progress against targets</li>
+                            </ul>
+
+                            <div class="section-label">Visual Examples</div>
+                            <div class="example-container">
+                                <div>
+                                    <div class="example-tag">Example 1: Daily Production Queue Overview</div>
+                                    <div class="ui-card">
+                                        <table class="table-mini">
+                                            <thead><tr><th>Order ID</th><th>Product</th><th>Target</th><th>Status</th></tr></thead>
+                                            <tbody>
+                                                <tr><td>PO-88102</td><td>Product Alpha</td><td>5,000 L</td><td><span class="badge badge-blue">RELEASED</span></td></tr>
+                                                <tr><td>PO-88103</td><td>Product Beta</td><td>2,500 L</td><td><span class="badge badge-amber">PLANNED</span></td></tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="example-tag">Example 2: Urgent Order Priority Change</div>
+                                    <div class="ui-card">
+                                        <table class="table-mini">
+                                            <thead><tr><th>Order ID</th><th>Product</th><th>Priority</th><th>Status</th></tr></thead>
+                                            <tbody>
+                                                <tr><td>PO-88105</td><td>Emergency Batch C</td><td><span class="badge badge-red">HIGH</span></td><td><span class="badge badge-green">RUNNING</span></td></tr>
+                                                <tr><td>PO-88104</td><td>Standard Batch D</td><td>NORMAL</td><td><span class="badge badge-amber">PAUSED</span></td></tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item: Batches -->
+                <div class="item-group">
+                    <div class="item-title" onclick="toggleAccordion(this)">
+                        <span>🧪 Batches</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="item-content-wrapper">
+                        <div class="item-content">
+                            <div class="section-label">What is it?</div>
+                            <div class="section-text">Live tracking interface executing ISA-88 recipe steps and phases.</div>
+                            
+                            <div class="telugu-box">
+                                <div class="telugu-title">తెలుగు వివరణ:</div>
+                                ఒక కెమికల్ లేదా ఫార్మా బ్యాచ్ తయారీలో జరిగే ప్రతి స్టెప్ (ఉదాహరణకు: నీరు కలపడం, వేడి చేయడం, తిప్పడం) యొక్క లైవ్ ప్రాగ్రెస్ చూపే విభాగం.
+                            </div>
+
+                            <div class="section-label">Use</div>
+                            <ul>
+                                <li>Watch individual steps execute in real time</li>
+                                <li>Handle manual confirmations and recipe Holds</li>
+                            </ul>
+
+                            <div class="section-label">Visual Examples</div>
+                            <div class="example-container">
+                                <div>
+                                    <div class="example-tag">Example 1: Active Batch Execution (Automated Phase)</div>
+                                    <div class="ui-card">
+                                        <div class="ui-card-header">
+                                            <span>BATCH: B2026-0911 (Recipe: REC_STIR_HEAT)</span>
+                                            <span class="badge badge-blue">PHASE 2 / 4</span>
+                                        </div>
+                                        <div style="font-size:0.85rem; color:#cbd5e1; margin-bottom:4px;">Heating Phase Progress: 68% (Target: 65°C)</div>
+                                        <div class="progress-bar"><div class="progress-fill" style="width: 68%;"></div></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="example-tag">Example 2: Manual Operator Prompt (Adding Raw Material)</div>
+                                    <div class="ui-card">
+                                        <div class="ui-card-header">
+                                            <span>BATCH: B2026-0911 ➔ STEP 03</span>
+                                            <span class="badge badge-amber">WAITING FOR OPERATOR</span>
+                                        </div>
+                                        <div style="font-size: 0.85rem; color: #cbd5e1; margin-bottom: 8px;">Prompt: "Please manual dump 25kg Powder-X into Vessel V-01 and click Confirm."</div>
+                                        <span class="badge badge-green">CONFIRM ACTION</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item: BOS Batch Matrix -->
+                <div class="item-group">
+                    <div class="item-title" onclick="toggleAccordion(this)">
+                        <span>📊 BOS Batch Matrix</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="item-content-wrapper">
+                        <div class="item-content">
+                            <div class="section-label">What is it?</div>
+                            <div class="section-text">A matrix showing which batches are currently occupying which physical equipment units.</div>
+
+                            <div class="telugu-box">
+                                <div class="telugu-title">తెలుగు వివరణ:</div>
+                                ఫ్యాక్టరీలోని ఏ రియాక్టర్ లేదా మిషన్‌లో ఏ బ్యాచ్ రన్ అవుతోందో ఒక గ్రిడ్/టేబుల్ రూపంలో చూపిస్తుంది. దీనివల్ల రెండు బ్యాచ్‌లు ఒకే మిషన్‌ను ఒకేసారి వాడకుండా నివారించవచ్చు.
+                            </div>
+
+                            <div class="section-label">Visual Examples</div>
+                            <div class="example-container">
+                                <div>
+                                    <div class="example-tag">Example 1: Multi-Unit Batch Distribution</div>
+                                    <div class="ui-card">
+                                        <table class="table-mini">
+                                            <thead><tr><th>Equipment Unit</th><th>Assigned Batch</th><th>Current Phase</th></tr></thead>
+                                            <tbody>
+                                                <tr><td>Reactor SSR-01</td><td>B2026-0911</td><td><span class="badge badge-green">Heating</span></td></tr>
+                                                <tr><td>Reactor SSR-02</td><td>B2026-0912</td><td><span class="badge badge-amber">CIP Cleaning</span></td></tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="example-tag">Example 2: Unit Conflict / Reservation Warning</div>
+                                    <div class="ui-card">
+                                        <table class="table-mini">
+                                            <thead><tr><th>Equipment Unit</th><th>Current Batch</th><th>Next Reserved</th></tr></thead>
+                                            <tbody>
+                                                <tr><td>Crystallizer CT-01</td><td>B2026-0899 (Drying)</td><td><span class="badge badge-red">BLOCKED (B2026-0911)</span></td></tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item: Current Messages -->
+                <div class="item-group">
+                    <div class="item-title" onclick="toggleAccordion(this)">
+                        <span>🔔 Current Messages</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="item-content-wrapper">
+                        <div class="item-content">
+                            <div class="section-label">What is it?</div>
+                            <div class="section-text">Real-time alert console highlighting process anomalies, warnings, and notifications.</div>
+
+                            <div class="telugu-box">
+                                <div class="telugu-title">తెలుగు వివరణ:</div>
+                                ప్లాంట్‌లో జరుగుతున్న అలారాలు, హెచ్చరికలు మరియు సమాచారాన్ని ఆపరేటర్‌కు వెంట వెంటనే చూపే మెసేజ్ బాక్స్.
+                            </div>
+
+                            <div class="section-label">Visual Examples</div>
+                            <div class="example-container">
+                                <div>
+                                    <div class="example-tag">Example 1: Process Alarms and Warnings</div>
+                                    <div class="ui-card">
+                                        <div class="log-row" style="background: var(--red-bg); color: var(--red);"><span>11:42:10</span> <span>[ALARM]</span> <span>Tank T-201 High Level Switch Reached</span></div>
+                                        <div class="log-row" style="background: var(--amber-bg); color: var(--amber);"><span>11:43:05</span> <span>[WARN]</span> <span>Pump P-102 High Bearing Temp (58°C)</span></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="example-tag">Example 2: Routine System Operational Logs</div>
+                                    <div class="ui-card">
+                                        <div class="log-row" style="background: var(--blue-bg); color: var(--blue);"><span>12:00:01</span> <span>[INFO]</span> <span>Agitator M-101 Started Successfully</span></div>
+                                        <div class="log-row" style="background: var(--green-bg); color: var(--green);"><span>12:05:10</span> <span>[INFO]</span> <span>Target Temperature 60°C Reached</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- CATEGORY 2: MASTER DATA -->
+    <div class="category-group">
+        <div class="category-title" onclick="toggleAccordion(this)">
+            <span>🗄️ Master Data</span>
+            <span class="arrow">▼</span>
+        </div>
+        <div class="category-content-wrapper">
+            <div class="category-content">
+
+                <!-- Item: Equipment Management -->
+                <div class="item-group">
+                    <div class="item-title" onclick="toggleAccordion(this)">
+                        <span>⚙️ Equipment Management</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="item-content-wrapper">
+                        <div class="item-content">
+                            <div class="section-label">What is it?</div>
+                            <div class="section-text">Configurator panel for device operational rules, run times, and maintenance states.</div>
+
+                            <div class="telugu-box">
+                                <div class="telugu-title">తెలుగు వివరణ:</div>
+                                ఫ్యాక్టరీలోని పరికరాల (మోటార్లు, పంపులు) వివరాలు, వాటి రన్ టైమ్ మరియు మెయింటెనెన్స్ స్టేటస్‌ని నిర్వహించే మాస్టర్ డాటా స్క్రీన్.
+                            </div>
+
+                            <div class="section-label">Visual Examples</div>
+                            <div class="example-container">
+                                <div>
+                                    <div class="example-tag">Example 1: Device Healthy Status</div>
+                                    <div class="ui-card">
+                                        <div class="ui-card-header"><span>TAG: AG-101 (Agitator Drive)</span><span class="badge badge-green">AVAILABLE</span></div>
+                                        <div class="grid-2">
+                                            <div class="stat-box"><div class="stat-label">Max Speed Limit</div><div class="stat-value">300 RPM</div></div>
+                                            <div class="stat-box"><div class="stat-label">Run-Time Hours</div><div class="stat-value">1,420 hrs</div></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="example-tag">Example 2: Device Maintenance Lockout</div>
+                                    <div class="ui-card">
+                                        <div class="ui-card-header"><span>TAG: P-102 (Transfer Pump)</span><span class="badge badge-red">OUT OF SERVICE</span></div>
+                                        <div class="grid-2">
+                                            <div class="stat-box"><div class="stat-label">Reason</div><div class="stat-value" style="font-size:0.85rem; color:var(--red);">Seal Replacement</div></div>
+                                            <div class="stat-box"><div class="stat-label">Locked By</div><div class="stat-value" style="font-size:0.85rem;">Tech_Maint_04</div></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item: Parameter Guard -->
+                <div class="item-group">
+                    <div class="item-title" onclick="toggleAccordion(this)">
+                        <span>🛡️ Parameter Guard</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="item-content-wrapper">
+                        <div class="item-content">
+                            <div class="section-label">What is it?</div>
+                            <div class="section-text">Safety boundary check preventing incorrect values from reaching field hardware.</div>
+
+                            <div class="telugu-box">
+                                <div class="telugu-title">తెలుగు వివరణ:</div>
+                                ఆపరేటర్లు పొరపాటున పరిమితికి మించి ప్రాసెస్ విలువలు (ఉష్ణోగ్రత, స్పీడ్) నమోదు చేయకుండా అడ్డుకునే భద్రతా వ్యవస్థ.
+                            </div>
+
+                            <div class="section-label">Visual Examples</div>
+                            <div class="example-container">
+                                <div>
+                                    <div class="example-tag">Example 1: Entry Rejected (Exceeds Safety Limits)</div>
+                                    <div class="ui-card">
+                                        <div class="ui-card-header"><span>VALIDATION: Reactor Setpoint Temp</span><span class="badge badge-red">REJECTED</span></div>
+                                        <div style="font-size: 0.85rem; color: #cbd5e1;">Allowed Range: <b>10.0°C – 85.0°C</b><br>Entered Value: <span style="color: var(--red); font-weight: bold;">95.0°C</span> (Beyond high safety limit)</div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="example-tag">Example 2: Entry Accepted (Within Allowed Limits)</div>
+                                    <div class="ui-card">
+                                        <div class="ui-card-header"><span>VALIDATION: Agitator Target Speed</span><span class="badge badge-green">ACCEPTED</span></div>
+                                        <div style="font-size: 0.85rem; color: #cbd5e1;">Allowed Range: <b>50 RPM – 200 RPM</b><br>Entered Value: <span style="color: var(--green); font-weight: bold;">150 RPM</span> (Valid entry)</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- CATEGORY 3: SEARCH & ANALYTICS -->
+    <div class="category-group">
+        <div class="category-title" onclick="toggleAccordion(this)">
+            <span>🔍 Search & Analytics</span>
+            <span class="arrow">▼</span>
+        </div>
+        <div class="category-content-wrapper">
+            <div class="category-content">
+
+                <!-- Item: Order Archive -->
+                <div class="item-group">
+                    <div class="item-title" onclick="toggleAccordion(this)">
+                        <span>📦 Order Archive</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="item-content-wrapper">
+                        <div class="item-content">
+                            <div class="section-label">What is it?</div>
+                            <div class="section-text">Historical database lookup tool for completed production records.</div>
+
+                            <div class="telugu-box">
+                                <div class="telugu-title">తెలుగు వివరణ:</div>
+                                గతంలో పూర్తయిన లేదా రద్దయిన పాత ప్రొడక్షన్ ఆర్డర్ల రికార్డులను వెతికి సమీక్షించే ఆర్కైవ్ విభాగం.
+                            </div>
+
+                            <div class="section-label">Visual Examples</div>
+                            <div class="example-container">
+                                <div>
+                                    <div class="example-tag">Example 1: Completed Order Search Result</div>
+                                    <div class="ui-card">
+                                        <div class="ui-card-header"><span>SEARCH: Orders (Jan 1 - Jan 15)</span><span class="badge badge-blue">14 MATCHES</span></div>
+                                        <div class="stat-box" style="text-align: left;"><div style="font-size:0.85rem; color:#e2e8f0;"><b>PO-87001</b> | Yield: <b>99.2%</b> | Status: <span style="color: var(--green);">COMPLETED</span></div></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="example-tag">Example 2: Aborted Order Investigation</div>
+                                    <div class="ui-card">
+                                        <div class="ui-card-header"><span>SEARCH: Aborted Orders</span><span class="badge badge-red">1 MATCH FOUND</span></div>
+                                        <div class="stat-box" style="text-align: left;"><div style="font-size:0.85rem; color:#e2e8f0;"><b>PO-86992</b> | Abort Date: <b>10-Jan-2026</b> | Reason: <span style="color: var(--red);">Power Loss</span></div></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item: Messages (Archive Search) -->
+                <div class="item-group">
+                    <div class="item-title" onclick="toggleAccordion(this)">
+                        <span>📜 Messages (Archive Search)</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="item-content-wrapper">
+                        <div class="item-content">
+                            <div class="section-label">What is it?</div>
+                            <div class="section-text">Historical fault filter used to track past maintenance and operational failures.</div>
+
+                            <div class="telugu-box">
+                                <div class="telugu-title">తెలుగు వివరణ:</div>
+                                గతంలో వచ్చిన పాత అలారాలు మరియు ఫాల్ట్ హిస్టరీని సెర్చ్ చేసి, ఏ మిషన్ ఎందుకు ఆగిపోయిందో తెలుసుకునే ఆప్షన్.
+                            </div>
+
+                            <div class="section-label">Visual Examples</div>
+                            <div class="example-container">
+                                <div>
+                                    <div class="example-tag">Example 1: Valve V-102 Fault Search History</div>
+                                    <div class="ui-card">
+                                        <div class="ui-card-header"><span>SEARCH FILTER: Valve V-102 (Last 30 Days)</span></div>
+                                        <div class="log-row" style="background: #0f172a; color: #cbd5e1;"><span>12-Jul 14:22</span> <span>High Pressure Tripped Valve V-102</span></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="example-tag">Example 2: Motor Overload Incident Query</div>
+                                    <div class="ui-card">
+                                        <div class="ui-card-header"><span>SEARCH FILTER: Alarm Type "Motor Overload"</span></div>
+                                        <div class="log-row" style="background: #0f172a; color: var(--red);"><span>05-Jul 09:10</span> <span>Agitator M-101 Thermal Relay Tripped</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item: Measured Values -->
+                <div class="item-group">
+                    <div class="item-title" onclick="toggleAccordion(this)">
+                        <span>📈 Measured Values</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="item-content-wrapper">
+                        <div class="item-content">
+                            <div class="section-label">What is it?</div>
+                            <div class="section-text">Raw timestamped data logs captured directly from field sensors.</div>
+
+                            <div class="telugu-box">
+                                <div class="telugu-title">తెలుగు వివరణ:</div>
+                                సెన్సార్ల నుండి రికార్డయిన సెకన్ల వారీ డేటా (ఉష్ణోగ్రత, ప్రెషర్, ఫ్లో రీడింగ్స్) జాబితా.
+                            </div>
+
+                            <div class="section-label">Visual Examples</div>
+                            <div class="example-container">
+                                <div>
+                                    <div class="example-tag">Example 1: Temperature Sensor Sampling (TT-101)</div>
+                                    <div class="ui-card">
+                                        <table class="table-mini">
+                                            <thead><tr><th>Timestamp</th><th>Sensor Tag</th><th>Value</th></tr></thead>
+                                            <tbody>
+                                                <tr><td>10:15:00 AM</td><td>TT-101 (Temp)</td><td>42.3 °C</td></tr>
+                                                <tr><td>10:15:05 AM</td><td>TT-101 (Temp)</td><td>42.5 °C</td></tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="example-tag">Example 2: Flow Transmitter Sampling (FT-202)</div>
+                                    <div class="ui-card">
+                                        <table class="table-mini">
+                                            <thead><tr><th>Timestamp</th><th>Sensor Tag</th><th>Flow Rate</th></tr></thead>
+                                            <tbody>
+                                                <tr><td>11:30:00 AM</td><td>FT-202 (Flow)</td><td>10.2 L/min</td></tr>
+                                                <tr><td>11:30:01 AM</td><td>FT-202 (Flow)</td><td>10.4 L/min</td></tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item: Curve Comparison -->
+                <div class="item-group">
+                    <div class="item-title" onclick="toggleAccordion(this)">
+                        <span>📉 Curve Comparison</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="item-content-wrapper">
+                        <div class="item-content">
+                            <div class="section-label">What is it?</div>
+                            <div class="section-text">Visual trend overlay tool comparing live process variables against ideal reference runs.</div>
+
+                            <div class="telugu-box">
+                                <div class="telugu-title">తెలుగు వివరణ:</div>
+                                ప్రస్తుతం తయారవుతున్న బ్యాచ్ గ్రాఫ్‌ను, పర్ఫెక్ట్‌గా వచ్చిన పాత బ్యాచ్ (గోల్డెన్ బ్యాచ్) గ్రాఫ్‌తో పోల్చి తేడాలను కనిపెట్టే గ్రాఫికల్ టూల్.
+                            </div>
+
+                            <div class="section-label">Visual Examples</div>
+                            <div class="example-container">
+                                <div>
+                                    <div class="example-tag">Example 1: Temperature Curve Lag Alert</div>
+                                    <div class="ui-card">
+                                        <div class="ui-card-header"><span>TREND COMPARISON: Heating Profile</span><span class="badge badge-amber">DEVIATION: -1.2°C/min</span></div>
+                                        <div style="font-size: 0.85rem; color: #94a3b8; font-family: var(--code-font);">Golden Curve : [40°C ➔ 45°C ➔ 50°C]<br>Active Batch : [40°C ➔ 43°C ➔ 47°C]</div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="example-tag">Example 2: Perfect Recipe Curve Match</div>
+                                    <div class="ui-card">
+                                        <div class="ui-card-header"><span>TREND COMPARISON: Pressure Profile</span><span class="badge badge-green">OPTIMAL MATCH (99.8%)</span></div>
+                                        <div style="font-size: 0.85rem; color: #94a3b8; font-family: var(--code-font);">Golden Curve : [1.0 bar ➔ 2.0 bar ➔ 2.5 bar]<br>Active Batch : [1.0 bar ➔ 2.0 bar ➔ 2.5 bar]</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item: Reports -->
+                <div class="item-group">
+                    <div class="item-title" onclick="toggleAccordion(this)">
+                        <span>📑 Reports</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="item-content-wrapper">
+                        <div class="item-content">
+                            <div class="section-label">What is it?</div>
+                            <div class="section-text">Automated document generator creating compliance records and batch summaries.</div>
+
+                            <div class="telugu-box">
+                                <div class="telugu-title">తెలుగు వివరణ:</div>
+                                బ్యాచ్ ముగిసిన తర్వాత ప్రొడక్షన్ రిపోర్ట్స్, రా మెటీరియల్ వాడకం నివేదికలను ఆటోమేటిక్‌గా పిడిఎఫ్ రూపంలో తయారుచేసే సిస్టమ్.
+                            </div>
+
+                            <div class="section-label">Visual Examples</div>
+                            <div class="example-container">
+                                <div>
+                                    <div class="example-tag">Example 1: Batch Completion Summary Report</div>
+                                    <div class="ui-card">
+                                        <div class="ui-card-header"><span>BATCH RECORD: B2026-0911</span><span class="badge badge-green">PASSED</span></div>
+                                        <div class="grid-2">
+                                            <div class="stat-box"><div class="stat-label">Duration</div><div class="stat-value">4h 12m</div></div>
+                                            <div class="stat-box"><div class="stat-label">Water Usage</div><div class="stat-value">1,200 L</div></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="example-tag">Example 2: Daily Shift Utility Consumption Report</div>
+                                    <div class="ui-card">
+                                        <div class="ui-card-header"><span>SHIFT REPORT: Morning Shift (06:00 - 14:00)</span></div>
+                                        <div class="grid-2">
+                                            <div class="stat-box"><div class="stat-label">Steam Consumed</div><div class="stat-value">4.2 Tons</div></div>
+                                            <div class="stat-box"><div class="stat-label">Power Consumed</div><div class="stat-value">850 kWh</div></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- CATEGORY 4: CONTROL PANEL -->
+    <div class="category-group">
+        <div class="category-title" onclick="toggleAccordion(this)">
+            <span>🎛️ Control Panel</span>
+            <span class="arrow">▼</span>
+        </div>
+        <div class="category-content-wrapper">
+            <div class="category-content">
+
+                <!-- Item: PHC Operation -->
+                <div class="item-group">
+                    <div class="item-title" onclick="toggleAccordion(this)">
+                        <span>🕹️ PHC Operation</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="item-content-wrapper">
+                        <div class="item-content">
+                            <div class="section-label">What is it?</div>
+                            <div class="section-text">Macro-level control center managing high-level states of whole plant areas.</div>
+
+                            <div class="telugu-box">
+                                <div class="telugu-title">తెలుగు వివరణ:</div>
+                                మొత్తం ప్లాంట్ లేదా ఒక విభాగాన్ని ఒకే బటన్‌తో ఆటోమేటిక్, పాజ్ లేదా ఎమర్జెన్సీ స్టాప్ మోడ్‌లోకి మార్చే మాస్టర్ కంట్రోల్ ప్యానెల్.
+                            </div>
+
+                            <div class="section-label">Visual Examples</div>
+                            <div class="example-container">
+                                <div>
+                                    <div class="example-tag">Example 1: Area Master Command Options</div>
+                                    <div class="ui-card">
+                                        <div class="ui-card-header"><span>CELL: Synthesis Area 01</span><span class="badge badge-green">AUTOMATIC</span></div>
+                                        <div style="display: flex; gap: 8px;">
+                                            <span class="badge badge-blue">INITIATE CLEANING</span>
+                                            <span class="badge badge-amber">PAUSE CELL</span>
+                                            <span class="badge badge-red">E-STOP</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="example-tag">Example 2: Sector Emergency Pause Applied</div>
+                                    <div class="ui-card">
+                                        <div class="ui-card-header"><span>CELL: Fermentation Sector B</span><span class="badge badge-amber">AREA HELD BY OPERATOR</span></div>
+                                        <div style="font-size:0.85rem; color:#cbd5e1;">Interlock State: All feeding valves forced closed.</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item: Equipment Status -->
+                <div class="item-group">
+                    <div class="item-title" onclick="toggleAccordion(this)">
+                        <span>💡 Equipment Status</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="item-content-wrapper">
+                        <div class="item-content">
+                            <div class="section-label">What is it?</div>
+                            <div class="section-text">Facility-wide dashboard highlighting active states across all units.</div>
+
+                            <div class="telugu-box">
+                                <div class="telugu-title">తెలుగు వివరణ:</div>
+                                ఫ్యాక్టరీలో ఉన్న అన్ని మిషన్లు ఏ పరిస్థితిలో ఉన్నాయి (రెడీగా ఉన్నాయా, నడుస్తున్నాయా లేదా ప్రాబ్లం ఉందా) అని ఒక్కచోటే చూపే డాష్‌బోర్డ్.
+                            </div>
+
+                            <div class="section-label">Visual Examples</div>
+                            <div class="example-container">
+                                <div>
+                                    <div class="example-tag">Example 1: Main Unit Operational Overview</div>
+                                    <div class="ui-card">
+                                        <div class="grid-3">
+                                            <div class="stat-box"><div class="stat-label">Mixer M-01</div><div class="stat-value" style="color:var(--blue);">READY</div></div>
+                                            <div class="stat-box"><div class="stat-label">Reactor R-101</div><div class="stat-value" style="color:var(--green);">RUNNING</div></div>
+                                            <div class="stat-box"><div class="stat-label">Pump P-302</div><div class="stat-value" style="color:var(--red);">FAULTED</div></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="example-tag">Example 2: Auxiliary Filtration Unit Lineup</div>
+                                    <div class="ui-card">
+                                        <div class="grid-2">
+                                            <div class="stat-box"><div class="stat-label">Filter Unit F-01</div><div class="stat-value" style="color:var(--green);">IN SERVICE</div></div>
+                                            <div class="stat-box"><div class="stat-label">Filter Unit F-02</div><div class="stat-value" style="color:var(--amber);">STANDBY</div></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item: Utility Status -->
+                <div class="item-group">
+                    <div class="item-title" onclick="toggleAccordion(this)">
+                        <span>🚰 Utility Status</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="item-content-wrapper">
+                        <div class="item-content">
+                            <div class="section-label">What is it?</div>
+                            <div class="section-text">Monitoring view tracking headers like steam, compressed air, and water lines.</div>
+
+                            <div class="telugu-box">
+                                <div class="telugu-title">తెలుగు వివరణ:</div>
+                                ప్లాంట్‌కు అవసరమైన స్టీమ్, కంప్రెస్డ్ ఎయిర్, నైట్రోజన్ మరియు వాటర్ ప్రెషర్స్ సరిగ్గా ఉన్నాయో లేదో చూపే స్క్రీన్.
+                            </div>
+
+                            <div class="section-label">Visual Examples</div>
+                            <div class="example-container">
+                                <div>
+                                    <div class="example-tag">Example 1: Header Pressures Normal vs Low Alert</div>
+                                    <div class="ui-card">
+                                        <div class="grid-3">
+                                            <div class="stat-box"><div class="stat-label">Steam Header</div><div class="stat-value">6.0 Bar</div></div>
+                                            <div class="stat-box"><div class="stat-label">Purified Water</div><div class="stat-value">3.5 Bar</div></div>
+                                            <div class="stat-box"><div class="stat-label">Nitrogen Gas</div><div class="stat-value" style="color: var(--red);">0.8 Bar</div></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="example-tag">Example 2: Chilled Water Cooling Circuit Monitor</div>
+                                    <div class="ui-card">
+                                        <div class="grid-2">
+                                            <div class="stat-box"><div class="stat-label">Chilled Water Supply</div><div class="stat-value" style="color:var(--blue);">7.0 °C</div></div>
+                                            <div class="stat-box"><div class="stat-label">Chilled Water Return</div><div class="stat-value" style="color:var(--amber);">12.5 °C</div></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- CATEGORY 5: DIAGNOSTICS -->
+    <div class="category-group">
+        <div class="category-title" onclick="toggleAccordion(this)">
+            <span>🛠️ Diagnostics</span>
+            <span class="arrow">▼</span>
+        </div>
+        <div class="category-content-wrapper">
+            <div class="category-content">
+
+                <!-- Item: Process Screen Loading Times -->
+                <div class="item-group">
+                    <div class="item-title" onclick="toggleAccordion(this)">
+                        <span>⏱️ Process Screen Loading Times</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="item-content-wrapper">
+                        <div class="item-content">
+                            <div class="section-label">What is it?</div>
+                            <div class="section-text">Performance tool measuring graphic rendering speeds across operator stations.</div>
+
+                            <div class="telugu-box">
+                                <div class="telugu-title">తెలుగు వివరణ:</div>
+                                HMI కంప్యూటర్లలో ప్రాసెస్ స్క్రీన్ ఎంత వేగంగా లోడ్ అవుతుందో కొలిచే డయాగ్నస్టిక్ టూల్.
+                            </div>
+
+                            <div class="section-label">Visual Examples</div>
+                            <div class="example-container">
+                                <div>
+                                    <div class="example-tag">Example 1: Fast Screen Render Performance</div>
+                                    <div class="ui-card">
+                                        <div class="ui-card-header"><span>GRAPHIC: Reactor_Overview.svg</span><span class="badge badge-green">420 ms (FAST)</span></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="example-tag">Example 2: Heavy Graphic Slow Render Warning</div>
+                                    <div class="ui-card">
+                                        <div class="ui-card-header"><span>GRAPHIC: Plant_Wide_Map.svg</span><span class="badge badge-amber">1,850 ms (SLOW)</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item: Event Log -->
+                <div class="item-group">
+                    <div class="item-title" onclick="toggleAccordion(this)">
+                        <span>🖥️ Event Log</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="item-content-wrapper">
+                        <div class="item-content">
+                            <div class="section-label">What is it?</div>
+                            <div class="section-text">System diagnostic viewer tracking server service interactions and DB queries.</div>
+
+                            <div class="telugu-box">
+                                <div class="telugu-title">తెలుగు వివరణ:</div>
+                                సిస్టమ్ సర్వర్లు మరియు డేటాబేస్ లోపల జరిగే సాఫ్ట్‌వేర్ యాక్టివిటీలను ట్రేస్ చేసే లాగ్.
+                            </div>
+
+                            <div class="section-label">Visual Examples</div>
+                            <div class="example-container">
+                                <div>
+                                    <div class="example-tag">Example 1: System Service Activity Trace</div>
+                                    <div class="ui-card">
+                                        <div class="log-row" style="background:#0f172a; color:#10b981;"><span>11:00:02</span> <span>DB_CONNECT: Success connecting to Archive DB</span></div>
+                                        <div class="log-row" style="background:#0f172a; color:#f59e0b;"><span>11:05:12</span> <span>SYS_WARN: Retrying packet to PLC_03</span></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="example-tag">Example 2: User Access Event Verification</div>
+                                    <div class="ui-card">
+                                        <div class="log-row" style="background:#0f172a; color:#cbd5e1;"><span>12:10:00</span> <span>LOGIN: User 'Supervisor_1' Logged in Terminal 2</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item: Active Batches (Diagnostic) -->
+                <div class="item-group">
+                    <div class="item-title" onclick="toggleAccordion(this)">
+                        <span>⚡ Active Batches (Diagnostic)</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="item-content-wrapper">
+                        <div class="item-content">
+                            <div class="section-label">What is it?</div>
+                            <div class="section-text">Server thread manager tracking active execution handles inside the batch kernel.</div>
+
+                            <div class="telugu-box">
+                                <div class="telugu-title">తెలుగు వివరణ:</div>
+                                సర్వర్ సాఫ్ట్‌వేర్ లోపల ఏ బ్యాచ్ ఏ త్రెడ్ (Thread) పై నడుస్తుందో తెలిపే టెక్నికల్ మానిటర్.
+                            </div>
+
+                            <div class="section-label">Visual Examples</div>
+                            <div class="example-container">
+                                <div>
+                                    <div class="example-tag">Example 1: Active Multi-Thread Batch Handles</div>
+                                    <div class="ui-card">
+                                        <div class="ui-card-header"><span>ENGINE: Batch Kernel #01</span><span class="badge badge-blue">3 ACTIVE THREADS</span></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="example-tag">Example 2: Stuck Thread Diagnostic Alert</div>
+                                    <div class="ui-card">
+                                        <div class="ui-card-header"><span>ENGINE: Batch Kernel #02</span><span class="badge badge-red">THREAD #04 UNRESPONSIVE</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item: Batch iT Resources -->
+                <div class="item-group">
+                    <div class="item-title" onclick="toggleAccordion(this)">
+                        <span>💻 Batch iT Resources</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="item-content-wrapper">
+                        <div class="item-content">
+                            <div class="section-label">What is it?</div>
+                            <div class="section-text">Server load diagnostic tracking CPU and RAM dedicated to batch execution.</div>
+
+                            <div class="telugu-box">
+                                <div class="telugu-title">తెలుగు వివరణ:</div>
+                                బ్యాచ్ సాఫ్ట్‌వేర్ రన్ అవ్వడానికి సర్వర్ సిప్యు (CPU) మరియు రామ్ (RAM) సరిపోతోందో లేదో చూపే స్క్రీన్.
+                            </div>
+
+                            <div class="section-label">Visual Examples</div>
+                            <div class="example-container">
+                                <div>
+                                    <div class="example-tag">Example 1: Normal Server Load State</div>
+                                    <div class="ui-card">
+                                        <div class="grid-2">
+                                            <div class="stat-box"><div class="stat-label">Batch Engine CPU</div><div class="stat-value">14%</div></div>
+                                            <div class="stat-box"><div class="stat-label">RAM Usage</div><div class="stat-value">3.2 / 16 GB</div></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="example-tag">Example 2: High Memory Stress Warning</div>
+                                    <div class="ui-card">
+                                        <div class="grid-2">
+                                            <div class="stat-box"><div class="stat-label">Batch Engine CPU</div><div class="stat-value" style="color:var(--amber);">88%</div></div>
+                                            <div class="stat-box"><div class="stat-label">RAM Usage</div><div class="stat-value" style="color:var(--red);">15.1 / 16 GB</div></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item: BOS Resource Use -->
+                <div class="item-group">
+                    <div class="item-title" onclick="toggleAccordion(this)">
+                        <span>📡 BOS Resource Use</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="item-content-wrapper">
+                        <div class="item-content">
+                            <div class="section-label">What is it?</div>
+                            <div class="section-text">Health dashboard tracking latency and load per Batch Online System instance.</div>
+
+                            <div class="telugu-box">
+                                <div class="telugu-title">తెలుగు వివరణ:</div>
+                                వివిధ ప్రొడక్షన్ విభాగాలు (BOS Instances) ఎంత వేగంగా స్పందిస్తున్నాయో (Response Time) చూపే డయాగ్నస్టిక్.
+                            </div>
+
+                            <div class="section-label">Visual Examples</div>
+                            <div class="example-container">
+                                <div>
+                                    <div class="example-tag">Example 1: Fast BOS Engine Response Times</div>
+                                    <div class="ui-card">
+                                        <div class="grid-2">
+                                            <div class="stat-box"><div class="stat-label">BOS Instance 01</div><div class="stat-value" style="color:var(--green);">12 ms</div></div>
+                                            <div class="stat-box"><div class="stat-label">BOS Instance 02</div><div class="stat-value" style="color:var(--green);">18 ms</div></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="example-tag">Example 2: Communication Delay Incident</div>
+                                    <div class="ui-card">
+                                        <div class="grid-2">
+                                            <div class="stat-box"><div class="stat-label">BOS Instance 01</div><div class="stat-value" style="color:var(--green);">14 ms</div></div>
+                                            <div class="stat-box"><div class="stat-label">BOS Instance 03</div><div class="stat-value" style="color:var(--red);">450 ms (DELAY)</div></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item: System Booking -->
+                <div class="item-group">
+                    <div class="item-title" onclick="toggleAccordion(this)">
+                        <span>📖 System Booking</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="item-content-wrapper">
+                        <div class="item-content">
+                            <div class="section-label">What is it?</div>
+                            <div class="section-text">Database log verifying automated material consumption and stock backflushes.</div>
+
+                            <div class="telugu-box">
+                                <div class="telugu-title">తెలుగు వివరణ:</div>
+                                బ్యాచ్ లో వాడిన మెటీరియల్స్ ఇన్వెంటరీ/స్టాక్ నుండి సరిగ్గా కట్ (Book) అయ్యాయో లేదో చెక్ చేసే లాగ్.
+                            </div>
+
+                            <div class="section-label">Visual Examples</div>
+                            <div class="example-container">
+                                <div>
+                                    <div class="example-tag">Example 1: Successful Raw Material Booking</div>
+                                    <div class="ui-card">
+                                        <div class="ui-card-header"><span>TRANSACTION #9021 (Material Consumption)</span><span class="badge badge-green">COMMITTED</span></div>
+                                        <div style="font-size:0.85rem; color:#cbd5e1;">Posted: <b>100 kg Raw Material A</b> ➔ Batch B2026-0911</div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="example-tag">Example 2: Failed Inventory Posting Alert</div>
+                                    <div class="ui-card">
+                                        <div class="ui-card-header"><span>TRANSACTION #9022 (Solvent B Deduction)</span><span class="badge badge-red">FAILED (Insufficient Stock)</span></div>
+                                        <div style="font-size:0.85rem; color:#cbd5e1;">Requested: <b>500 L</b> | Stock Available: <b>320 L</b></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item: Storage Location Diagnostics -->
+                <div class="item-group">
+                    <div class="item-title" onclick="toggleAccordion(this)">
+                        <span>🏭 Storage Location Diagnostics</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="item-content-wrapper">
+                        <div class="item-content">
+                            <div class="section-label">What is it?</div>
+                            <div class="section-text">Cross-check tool comparing physical load cell weights against database records.</div>
+
+                            <div class="telugu-box">
+                                <div class="telugu-title">తెలుగు వివరణ:</div>
+                                ట్యాంక్ లోని అసలైన బరువు (ల్యాడ్ సెల్ సెన్సార్ రీడింగ్) మరియు కంప్యూటర్ లో చూపే స్టాక్ సమానం గా ఉన్నాయో లేదో సరిచూసే స్క్రీన్.
+                            </div>
+
+                            <div class="section-label">Visual Examples</div>
+                            <div class="example-container">
+                                <div>
+                                    <div class="example-tag">Example 1: Perfect Inventory Consistency</div>
+                                    <div class="ui-card">
+                                        <div class="ui-card-header"><span>BIN-04 INVENTORY INTEGRITY</span><span class="badge badge-green">MATCHED</span></div>
+                                        <div style="font-size: 0.85rem; color:#cbd5e1;">DB Value: <b>500 kg</b> | Load Cell Sensor: <b>500 kg</b></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="example-tag">Example 2: Inventory Discrepancy Found</div>
+                                    <div class="ui-card">
+                                        <div class="ui-card-header"><span>SILO-01 INVENTORY INTEGRITY</span><span class="badge badge-red">MISMATCH DETECTED</span></div>
+                                        <div style="font-size: 0.85rem; color:#cbd5e1;">DB Value: <b>1,200 kg</b> | Load Cell Sensor: <b>1,050 kg</b></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item: Automatic Order Name -->
+                <div class="item-group">
+                    <div class="item-title" onclick="toggleAccordion(this)">
+                        <span>🏷️ Automatic Order Name</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="item-content-wrapper">
+                        <div class="item-content">
+                            <div class="section-label">What is it?</div>
+                            <div class="section-text">Auto-numbering engine validator enforcing batch string syntax rules.</div>
+
+                            <div class="telugu-box">
+                                <div class="telugu-title">తెలుగు వివరణ:</div>
+                                కొత్తగా క్రియేట్ అయ్యే ప్రొడక్షన్ ఆర్డర్లకు ఐడీలు (IDs) ఏ ఫార్మాట్‌లో ఆటోమేటిక్‌గా రావాలో నియంత్రించే లాజిక్.
+                            </div>
+
+                            <div class="section-label">Visual Examples</div>
+                            <div class="example-container">
+                                <div>
+                                    <div class="example-tag">Example 1: Standard Auto-Naming Format</div>
+                                    <div class="ui-card">
+                                        <div class="ui-card-header"><span>RULE MASK: ORD_{YYYY}_{SEQ:04}</span><span class="badge badge-blue">NEXT: ORD_2026_0142</span></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="example-tag">Example 2: Product-Specific Prefix Rule</div>
+                                    <div class="ui-card">
+                                        <div class="ui-card-header"><span>RULE MASK: BATCH_{PROD_CODE}_{MMDD}</span><span class="badge badge-blue">NEXT: BATCH_PHA_0729</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item: OCM Overview -->
+                <div class="item-group">
+                    <div class="item-title" onclick="toggleAccordion(this)">
+                        <span>🔄 OCM Overview (Order Control Model)</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="item-content-wrapper">
+                        <div class="item-content">
+                            <div class="section-label">What is it?</div>
+                            <div class="section-text">State machine inspector controlling order transitions from Created to Done.</div>
+
+                            <div class="telugu-box">
+                                <div class="telugu-title">తెలుగు వివరణ:</div>
+                                ఆర్డర్ స్టార్ట్ అయినప్పటి నుండి ముగిసే వరకు దాని వివిధ దశలను (State Machine) పరిశీలించే టూల్.
+                            </div>
+
+                            <div class="section-label">Visual Examples</div>
+                            <div class="example-container">
+                                <div>
+                                    <div class="example-tag">Example 1: Active Order Normal State</div>
+                                    <div class="ui-card">
+                                        <div class="ui-card-header"><span>ORDER PO-88102 STATE MACHINE</span><span class="badge badge-green">STATE: RUNNING</span></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="example-tag">Example 2: Order State Transition Lock</div>
+                                    <div class="ui-card">
+                                        <div class="ui-card-header"><span>ORDER PO-88103 STATE MACHINE</span><span class="badge badge-amber">LOCKED (Waiting Resource Release)</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item: Sequence & Operation -->
+                <div class="item-group">
+                    <div class="item-title" onclick="toggleAccordion(this)">
+                        <span>🔀 Sequence & Operation</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="item-content-wrapper">
+                        <div class="item-content">
+                            <div class="section-label">What is it?</div>
+                            <div class="section-text">Sequential Function Chart (SFC) diagnostic identifying why a sequence is waiting.</div>
+
+                            <div class="telugu-box">
+                                <div class="telugu-title">తెలుగు వివరణ:</div>
+                                కంప్యూటర్ ప్రోగ్రామ్‌లో ఏ పర్టిక్యులర్ స్టెప్ దగ్గర ప్రాసెస్ ఆగి ఉందో, ఆగిపోవడానికి కండిషన్ ఏమిటో క్లియర్‌గా చూపే ఆప్షన్.
+                            </div>
+
+                            <div class="section-label">Visual Examples</div>
+                            <div class="example-container">
+                                <div>
+                                    <div class="example-tag">Example 1: Sequence Paused on Temperature Interlock</div>
+                                    <div class="ui-card">
+                                        <div class="ui-card-header"><span>SEQ_HEATING_01 ➔ Step 12</span><span class="badge badge-amber">WAITING FOR COND</span></div>
+                                        <div style="font-size:0.85rem; color:#cbd5e1;">Condition Required: Temp > 60.0°C (Current: <b>58.2°C</b>)</div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="example-tag">Example 2: Sequence Waiting for Valve Feedback</div>
+                                    <div class="ui-card">
+                                        <div class="ui-card-header"><span>SEQ_FILL_02 ➔ Step 04</span><span class="badge badge-red">VALVE OPEN FEEDBACK MISSING</span></div>
+                                        <div style="font-size:0.85rem; color:#cbd5e1;">Condition Required: Valve V-101 Signal = OPEN (Current: <b>CLOSED</b>)</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item: Automatic Objects -->
+                <div class="item-group">
+                    <div class="item-title" onclick="toggleAccordion(this)">
+                        <span>🤖 Automatic Objects</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="item-content-wrapper">
+                        <div class="item-content">
+                            <div class="section-label">What is it?</div>
+                            <div class="section-text">Monitor tracking auto-triggering PLC logic and background control blocks.</div>
+
+                            <div class="telugu-box">
+                                <div class="telugu-title">తెలుగు వివరణ:</div>
+                                బ్యాక్‌గ్రౌండ్‌లో ఆటోమేటిక్‌గా రన్ అయ్యే పిఎల్‌సి (PLC) ప్రోగ్రామ్ బ్లాక్‌ల పరిస్థితిని మానిటర్ చేసే స్క్రీన్.
+                            </div>
+
+                            <div class="section-label">Visual Examples</div>
+                            <div class="example-container">
+                                <div>
+                                    <div class="example-tag">Example 1: Auto-Clean Scan Cycle</div>
+                                    <div class="ui-card">
+                                        <div class="ui-card-header"><span>BLOCK: FC_AUTOCLEAN_01</span><span class="badge badge-blue">SCANNING PERMISSIVES</span></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="example-tag">Example 2: Auto-Dosing Logic Triggered</div>
+                                    <div class="ui-card">
+                                        <div class="ui-card-header"><span>BLOCK: FC_AUTODOSING_02</span><span class="badge badge-green">ACTIVE EXECUTING</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item: Service Information -->
+                <div class="item-group">
+                    <div class="item-title" onclick="toggleAccordion(this)">
+                        <span>ℹ️ Service Information</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="item-content-wrapper">
+                        <div class="item-content">
+                            <div class="section-label">What is it?</div>
+                            <div class="section-text">System-wide version numbers and background Windows service manager panel.</div>
+
+                            <div class="telugu-box">
+                                <div class="telugu-title">తెలుగు వివరణ:</div>
+                                సాఫ్ట్‌వేర్ వెర్షన్ మరియు సర్వర్‌లో రన్ అయ్యే విండోస్ సర్వీసెస్ సమాచారం చూపే స్క్రీన్.
+                            </div>
+
+                            <div class="section-label">Visual Examples</div>
+                            <div class="example-container">
+                                <div>
+                                    <div class="example-tag">Example 1: Healthy System Services</div>
+                                    <div class="ui-card">
+                                        <div class="ui-card-header"><span>PLANT iT SERVER v9.60</span><span class="badge badge-green">ALL SERVICES ONLINE</span></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="example-tag">Example 2: Service Stopped Alert</div>
+                                    <div class="ui-card">
+                                        <div class="ui-card-header"><span>SERVICE: SQL_Report_Engine</span><span class="badge badge-red">STOPPED</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item: Status Monitoring -->
+                <div class="item-group">
+                    <div class="item-title" onclick="toggleAccordion(this)">
+                        <span>🖥️ Status Monitoring</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="item-content-wrapper">
+                        <div class="item-content">
+                            <div class="section-label">What is it?</div>
+                            <div class="section-text">Hardware network ping dashboard for PLCs and industrial network switches.</div>
+
+                            <div class="telugu-box">
+                                <div class="telugu-title">తెలుగు వివరణ:</div>
+                                కంప్యూటర్లకు మరియు ఫ్యాక్టరీలోని PLC ల కనెక్షన్ల కమ్యూనికేషన్ సరిగ్గా ఉందో లేదో చూపే నెట్‌వర్క్ మోనిటర్.
+                            </div>
+
+                            <div class="section-label">Visual Examples</div>
+                            <div class="example-container">
+                                <div>
+                                    <div class="example-tag">Example 1: Network Healthy State</div>
+                                    <div class="ui-card">
+                                        <div class="grid-2">
+                                            <div class="stat-box"><div class="stat-label">PLC_101 (Profinet Node 2)</div><div class="stat-value" style="color:var(--green);">ONLINE</div></div>
+                                            <div class="stat-box"><div class="stat-label">Database Ping</div><div class="stat-value" style="color:var(--green);">2 ms</div></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="example-tag">Example 2: PLC Node Offline Failure</div>
+                                    <div class="ui-card">
+                                        <div class="grid-2">
+                                            <div class="stat-box"><div class="stat-label">PLC_101 (Profinet Node 2)</div><div class="stat-value" style="color:var(--green);">ONLINE</div></div>
+                                            <div class="stat-box"><div class="stat-label">PLC_102 (Profinet Node 3)</div><div class="stat-value" style="color:var(--red);">OFFLINE</div></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item: Visu Hub Diagnosis -->
+                <div class="item-group">
+                    <div class="item-title" onclick="toggleAccordion(this)">
+                        <span>🔌 Visu Hub Diagnosis</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="item-content-wrapper">
+                        <div class="item-content">
+                            <div class="section-label">What is it?</div>
+                            <div class="section-text">Traffic monitor managing active HMI terminal connections and throughput rates.</div>
+
+                            <div class="telugu-box">
+                                <div class="telugu-title">తెలుగు వివరణ:</div>
+                                ఫ్యాక్టరీలో నడుస్తున్న అన్ని HMI ఆపరేటర్ డిస్‌ప్లే స్క్రీన్లకు సమాచారాన్ని అందించే మెయిన్ విజ్యువలైజేషన్ హబ్ మానిటర్.
+                            </div>
+
+                            <div class="section-label">Visual Examples</div>
+                            <div class="example-container">
+                                <div>
+                                    <div class="example-tag">Example 1: Normal Client Connections & Load</div>
+                                    <div class="ui-card">
+                                        <div class="grid-2">
+                                            <div class="stat-box"><div class="stat-label">Connected HMI Clients</div><div class="stat-value">6 Stations</div></div>
+                                            <div class="stat-box"><div class="stat-label">Network Traffic</div><div class="stat-value">1.2 MB/s</div></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="example-tag">Example 2: Client Connection Dropped Warning</div>
+                                    <div class="ui-card">
+                                        <div class="grid-2">
+                                            <div class="stat-box"><div class="stat-label">Connected HMI Clients</div><div class="stat-value" style="color:var(--amber);">5 Stations (1 Lost)</div></div>
+                                            <div class="stat-box"><div class="stat-label">Dropped Terminal</div><div class="stat-value" style="font-size:0.85rem; color:var(--red);">HMI_ControlRoom_02</div></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleAccordion(element) {
+            const parent = element.parentElement;
+            parent.classList.toggle('open');
+        }
+    </script>
+
+</body>
+</html>
